@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JURIS-COUNSEL · Live Adversarial Trial Arena</title>
+  <meta name="description"
+    content="Twenty elite legal agents — prosecution vs defense, judged from the bench. A live adversarial arena for stress-testing case briefs under FRE, FRCP and SCOTUS jurisprudence.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2308080a%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C9A961%22 font-family=%22Georgia%22>§</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Archivo+Black&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    /* ==========================================================
+       JURIS-COUNSEL — THE ADVERSARIAL ARENA
+       A courtroom broadcast. Prosecution crimson vs defense
+       steel; the bench in gold; everything under studio black.
+       ========================================================== */
+
+    :root {
+      --void: #08080a;
+      --studio: #0d0d10;
+      --panel: #121216;
+      --fog: #EDEAE2;
+      --fog-60: rgba(237, 234, 226, .6);
+      --fog-40: rgba(237, 234, 226, .4);
+      --fog-25: rgba(237, 234, 226, .22);
+      --hair: rgba(237, 234, 226, .1);
+      --hair-soft: rgba(237, 234, 226, .05);
+      --pros: #D8362B;
+      --pros-dim: rgba(216, 54, 43, .14);
+      --def: #4C7EC9;
+      --def-dim: rgba(76, 126, 201, .14);
+      --bench: #C9A961;
+      --bench-dim: rgba(201, 169, 97, .12);
+      --display: 'Archivo Black', 'Archivo', sans-serif;
+      --grotesk: 'Archivo', sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --maxw: 1480px;
+      --ease: cubic-bezier(.19, 1, .22, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--void);
+      color: var(--fog);
+      font-family: var(--grotesk);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--pros);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--void);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a30;
+      border-radius: 99px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--bench);
+    }
+
+    /* scanline sheen — a broadcast feel, nearly invisible */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      pointer-events: none;
+      opacity: .05;
+      background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 255, 255, .5) 2px 3px);
+      mix-blend-mode: overlay;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4.5vw, 80px);
+    }
+
+    .mono-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--fog-40);
+    }
+
+    /* reveal */
+    .rv {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- header ---------- */
+    header.bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 4.5vw, 80px);
+      transition: background .5s, border-color .5s, transform .6s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    header.bar.solid {
+      background: rgba(8, 8, 10, .86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--hair);
+    }
+
+    header.bar.hide {
+      transform: translateY(-110%);
+    }
+
+    .wordmark {
+      font-family: var(--display);
+      font-size: 15px;
+      letter-spacing: .18em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+
+    .onair {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .28em;
+      color: var(--pros);
+      border: 1px solid rgba(216, 54, 43, .4);
+      border-radius: 999px;
+      padding: 4px 12px 4px 9px;
+    }
+
+    .onair::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pros);
+      animation: blink 1.6s ease infinite;
+      box-shadow: 0 0 10px var(--pros);
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .25;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.4vw, 36px);
+    }
+
+    nav.menu {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.2vw, 34px);
+    }
+
+    nav.menu a {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--fog-60);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+
+    nav.menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--bench);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .45s var(--ease);
+    }
+
+    nav.menu a:hover {
+      color: var(--fog);
+    }
+
+    nav.menu a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--hair);
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+      color: var(--fog);
+    }
+
+    @media (max-width: 960px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav.menu {
+        position: fixed;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: rgba(8, 8, 10, .97);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--hair);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px clamp(20px, 5vw, 40px);
+        gap: 4px;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all .4s var(--ease);
+      }
+
+      nav.menu.open {
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      nav.menu a {
+        font-size: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--hair-soft);
+      }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(120px, 15vh, 170px) 0 0;
+      overflow: hidden;
+    }
+
+    /* the versus field: crimson vs steel, split on a diagonal */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 12% 30%, rgba(216, 54, 43, .17), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 88% 70%, rgba(76, 126, 201, .16), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 110%, rgba(201, 169, 97, .12), transparent 70%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--hair) 30%, var(--hair) 70%, transparent);
+      transform: rotate(14deg);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-topline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: clamp(26px, 4vh, 44px);
+    }
+
+    .hero-topline .rule {
+      flex: 0 0 56px;
+      height: 1px;
+      background: var(--bench);
+    }
+
+    .hero-title {
+      position: relative;
+      width: 100%;
+    }
+
+    .title-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      width: 100%;
+    }
+
+    .side-pros,
+    .side-def {
+      font-family: var(--display);
+      font-size: clamp(48px, 10.5vw, 150px);
+      line-height: .88;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      font-weight: 900;
+      display: block;
+    }
+
+    .side-pros {
+      color: #F04438;
+      background: linear-gradient(135deg, #FF6656 0%, #C82A1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 50px rgba(240, 68, 56, .4));
+    }
+
+    .side-def {
+      color: #4C7EC9;
+      background: linear-gradient(135deg, #6FA2FF 0%, #3562AB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 50px rgba(76, 126, 201, .4));
+    }
+
+    .versus-divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      margin: clamp(12px, 2vh, 24px) 0;
+    }
+
+    .versus-divider .v-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--hair) 0%, var(--hair-soft) 50%, transparent 100%);
+    }
+
+    .vs-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--bench);
+      background: rgba(13, 13, 16, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 30px rgba(201, 169, 97, 0.22);
+      flex-shrink: 0;
+    }
+
+    .vs-seal i {
+      font-size: 15px;
+      color: var(--bench);
+    }
+
+    .vs-seal span {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--bench);
+      letter-spacing: .12em;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 90px);
+      align-items: end;
+      margin-top: clamp(34px, 6vh, 64px);
+      padding-top: clamp(24px, 4vh, 40px);
+      border-top: 1px solid var(--hair);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-desc {
+      font-size: clamp(17px, 1.7vw, 21px);
+      color: var(--fog-60);
+      max-width: 620px;
+      line-height: 1.8;
+    }
+
+    .hero-desc em {
+      font-family: var(--serif);
+      color: var(--fog);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: clamp(24px, 3.5vw, 56px);
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 860px) {
+      .hero-stats {
+        justify-content: flex-start;
+      }
+    }
+
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-stats b {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .hero-stats .st-pros b {
+      color: var(--pros);
+    }
+
+    .hero-stats .st-def b {
+      color: var(--def);
+    }
+
+    .hero-stats .st-bench b {
+      color: var(--bench);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: clamp(30px, 5vh, 52px);
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: 16px 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--hair);
+      transition: color .4s, border-color .4s;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-101%);
+      transition: transform .5s var(--ease);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-gold {
+      border-color: var(--bench);
+      color: var(--bench);
+    }
+
+    .btn-gold::before {
+      background: var(--bench);
+    }
+
+    .btn-gold:hover {
+      color: var(--void);
+    }
+
+    .btn-gold:hover::before {
+      transform: none;
+    }
+
+    .btn-pros {
+      border-color: rgba(216, 54, 43, .5);
+      color: var(--pros);
+    }
+
+    .btn-pros::before {
+      background: var(--pros);
+    }
+
+    .btn-pros:hover {
+      color: #fff;
+    }
+
+    .btn-pros:hover::before {
+      transform: none;
+    }
+
+    .btn-def {
+      border-color: rgba(76, 126, 201, .5);
+      color: var(--def);
+    }
+
+    .btn-def::before {
+      background: var(--def);
+    }
+
+    .btn-def:hover {
+      color: #fff;
+    }
+
+    .btn-def:hover::before {
+      transform: none;
+    }
+
+    /* ---------- docket ticker ---------- */
+    .ticker {
+      margin-top: clamp(48px, 8vh, 90px);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      overflow: hidden;
+      padding: 14px 0;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, .015);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 56px;
+      animation: tick 40s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes tick {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--fog-40);
+      display: inline-flex;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .ticker i {
+      font-style: normal;
+      color: var(--bench);
+    }
+
+    .ticker .t-pros {
+      color: var(--pros);
+    }
+
+    .ticker .t-def {
+      color: var(--def);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ticker-track,
+      .onair::before {
+        animation: none;
+      }
+    }
+
+    /* ---------- section scaffold ---------- */
+    section.block {
+      padding: clamp(90px, 13vh, 170px) 0;
+      position: relative;
+    }
+
+    section.block+section.block {
+      border-top: 1px solid var(--hair-soft);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: clamp(44px, 7vh, 80px);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .sec-title {
+      font-family: var(--display);
+      font-size: clamp(30px, 4.6vw, 64px);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .sec-title .accent-pros {
+      color: var(--pros);
+    }
+
+    .sec-title .accent-def {
+      color: var(--def);
+    }
+
+    .sec-title .accent-gold {
+      color: var(--bench);
+    }
+
+    .sec-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sec-desc {
+      font-size: clamp(16px, 1.5vw, 19px);
+      color: var(--fog-60);
+      max-width: 700px;
+      margin-top: -24px;
+      margin-bottom: clamp(44px, 7vh, 72px);
+      line-height: 1.8;
+    }
+
+    /* ---------- protocol steps ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+
+    @media (max-width: 1020px) {
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step {
+      background: var(--studio);
+      padding: clamp(28px, 3vw, 44px) clamp(22px, 2.4vw, 36px);
+      position: relative;
+      transition: background .5s;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step:hover {
+      background: var(--panel);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .3em;
+      color: var(--bench);
+      margin-bottom: 22px;
+    }
+
+    .step h3 {
+      font-family: var(--grotesk);
+      font-weight: 700;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      font-size: 14.5px;
+      color: var(--fog-60);
+      line-height: 1.75;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--bench);
+      transition: width .6s var(--ease);
+    }
+
+    /* ---------- deployment & platform logo bar ---------- */
+    .platform-logo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.5vw, 36px);
+      flex-wrap: wrap;
+      padding: 24px 0;
+      margin-bottom: 36px;
+      border-top: 1px solid var(--hair-soft);
+      border-bottom: 1px solid var(--hair-soft);
+    }
+
+    .platform-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--studio);
+      border: 1px solid var(--hair);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fog-60);
+      transition: all .3s;
+    }
+
+    .platform-logo-badge:hover {
+      border-color: var(--bench);
+      color: var(--fog);
+      transform: translateY(-2px);
+    }
+
+    .platform-logo-badge img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .usecase-card {
+      background: var(--studio);
+      border: 1px solid var(--hair);
+      border-top: 2px solid var(--bench);
+      padding: 28px;
+      border-radius: 4px;
+      transition: all .35s;
+    }
+
+    .usecase-card:hover {
+      border-color: var(--bench);
+      transform: translateY(-4px);
+    }
+
+    .usecase-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      color: var(--bench);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .usecase-title {
+      font-family: var(--grotesk);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .usecase-desc {
+      font-size: 14px;
+      color: var(--fog-60);
+      line-height: 1.75;
+    }
+
+    .deploy-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .deploy-tab-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: 1px solid var(--hair);
+      border-radius: 4px;
+      color: var(--fog-40);
+      background: var(--studio);
+      transition: all .3s;
+      cursor: pointer;
+    }
+
+    .deploy-tab-btn.active,
+    .deploy-tab-btn:hover {
+      color: var(--bench);
+      border-color: var(--bench);
+      background: var(--panel);
+    }
+
+    .deploy-content-box {
+      background: var(--studio);
+      border: 1px solid var(--hair);
+      padding: clamp(20px, 3vw, 36px);
+      border-radius: 4px;
+    }
+
+    .deploy-steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .deploy-steps-list li {
+      font-size: 14.5px;
+      color: var(--fog-60);
+      line-height: 1.7;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .deploy-steps-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--bench);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .deploy-code-snippet {
+      background: var(--void);
+      border: 1px solid var(--hair);
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--bench);
+      border-radius: 4px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    /* ---------- roster cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+
+    .card {
+      --accent: var(--bench);
+      --accent-dim: var(--bench-dim);
+      background: var(--studio);
+      padding: clamp(26px, 2.6vw, 38px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background .5s;
+    }
+
+    .card:hover {
+      background: var(--panel);
+    }
+
+    .card.is-pros {
+      --accent: var(--pros);
+      --accent-dim: var(--pros-dim);
+    }
+
+    .card.is-def {
+      --accent: var(--def);
+      --accent-dim: var(--def-dim);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .55s var(--ease);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-docket {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+
+    .card-no {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: var(--fog-40);
+      transition: color .4s;
+    }
+
+    .card:hover .card-no {
+      color: var(--accent);
+    }
+
+    .card-side {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      opacity: .85;
+    }
+
+    .card-ghost {
+      position: absolute;
+      right: -8px;
+      bottom: -34px;
+      font-family: var(--display);
+      font-size: 150px;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--hair);
+      pointer-events: none;
+      transition: -webkit-text-stroke-color .5s;
+    }
+
+    .card:hover .card-ghost {
+      -webkit-text-stroke-color: var(--accent-dim);
+    }
+
+    .card-role {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--fog-40);
+      margin-bottom: 10px;
+    }
+
+    .card-name {
+      font-family: var(--grotesk);
+      font-weight: 700;
+      font-size: clamp(20px, 1.7vw, 24px);
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin-bottom: 12px;
+    }
+
+    .card-focus {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-family: var(--mono);
+      letter-spacing: .02em;
+    }
+
+    .card-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--fog-60);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 22px;
+      max-width: 92%;
+    }
+
+    .card-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--hair-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--fog-40);
+      transition: color .4s;
+    }
+
+    .card:hover .card-cta {
+      color: var(--fog);
+    }
+
+    .card-cta .arr {
+      transition: transform .5s var(--ease);
+    }
+
+    .card:hover .card-cta .arr {
+      transform: translateX(6px);
+    }
+
+    /* ---------- war room / live arena ---------- */
+    .arena {
+      border: 1px solid var(--hair);
+      background: var(--studio);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 40% at 0% 0%, rgba(216, 54, 43, .07), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(76, 126, 201, .07), transparent 60%);
+      pointer-events: none;
+    }
+
+    .arena-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: clamp(22px, 3vw, 34px) clamp(22px, 3.5vw, 48px);
+      border-bottom: 1px solid var(--hair);
+      position: relative;
+      z-index: 1;
+    }
+
+    .arena-case h3 {
+      font-family: var(--grotesk);
+      font-weight: 700;
+      font-size: clamp(17px, 1.8vw, 22px);
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .arena-case p {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--fog-40);
+      margin-top: 6px;
+      letter-spacing: .04em;
+    }
+
+    .arena-feed {
+      padding: clamp(24px, 3.5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-height: 380px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .turn {
+      --tc: var(--bench);
+      --tc-dim: var(--bench-dim);
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: clamp(18px, 3vw, 42px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      padding: 22px clamp(18px, 2vw, 28px);
+      border-left: 2px solid var(--tc);
+      background: linear-gradient(90deg, var(--tc-dim), transparent 55%);
+    }
+
+    .turn.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 720px) {
+      .turn {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .turn.t-pros {
+      --tc: var(--pros);
+      --tc-dim: var(--pros-dim);
+    }
+
+    .turn.t-def {
+      --tc: var(--def);
+      --tc-dim: var(--def-dim);
+    }
+
+    .turn-side {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .turn-role {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--tc);
+    }
+
+    .turn-name {
+      font-family: var(--grotesk);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .turn-text {
+      font-family: var(--serif);
+      font-size: clamp(16.5px, 1.6vw, 19px);
+      line-height: 1.75;
+      color: var(--fog);
+    }
+
+    .turn-text .caret {
+      display: inline-block;
+      width: 9px;
+      height: 1.15em;
+      background: var(--tc);
+      vertical-align: text-bottom;
+      margin-left: 3px;
+      animation: blink 1s steps(2) infinite;
+    }
+
+    /* verdict stamp inside arena */
+    .stamp {
+      position: absolute;
+      font-family: var(--display);
+      font-size: clamp(26px, 3.4vw, 44px);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border: 3px solid currentColor;
+      border-radius: 6px;
+      transform: rotate(-9deg) scale(2.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      animation: stampIn .55s cubic-bezier(.16, .88, .32, 1.2) forwards;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes stampIn {
+      0% {
+        opacity: 0;
+        transform: rotate(-9deg) scale(2.4);
+      }
+
+      55% {
+        opacity: 1;
+        transform: rotate(-9deg) scale(.96);
+      }
+
+      70% {
+        transform: rotate(-9deg) scale(1.04);
+      }
+
+      100% {
+        opacity: .9;
+        transform: rotate(-9deg) scale(1);
+      }
+    }
+
+    /* ---------- modal ---------- */
+    dialog.sheet {
+      margin: auto;
+      border: 1px solid var(--hair);
+      background: var(--studio);
+      color: var(--fog);
+      padding: 0;
+      max-width: min(760px, 94vw);
+      width: 100%;
+    }
+
+    dialog.sheet::backdrop {
+      background: rgba(4, 4, 6, .82);
+      backdrop-filter: blur(10px);
+    }
+
+    dialog.sheet[open] .sheet-inner {
+      animation: sheetin .6s var(--ease);
+    }
+
+    @keyframes sheetin {
+      from {
+        opacity: 0;
+        transform: translateY(34px);
+      }
+    }
+
+    .sheet-inner {
+      padding: clamp(30px, 4.5vw, 56px);
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .sheet-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .sheet-close {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--hair);
+      border-radius: 50%;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: all .35s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-close:hover {
+      background: var(--fog);
+      color: var(--void);
+      transform: rotate(90deg);
+    }
+
+    .sheet-name {
+      font-family: var(--grotesk);
+      font-weight: 700;
+      font-size: clamp(24px, 3.4vw, 34px);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      line-height: 1.15;
+      margin-top: 8px;
+    }
+
+    .sheet-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--fog-60);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .sheet-code {
+      background: var(--void);
+      border: 1px solid var(--hair);
+      border-left: 2px solid var(--bench);
+      padding: 22px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--fog-60);
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 28px;
+      white-space: pre-wrap;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-actions .btn {
+      flex: 1;
+      justify-content: center;
+      min-width: 220px;
+    }
+
+    /* ---------- footer ---------- */
+    footer.fin {
+      border-top: 1px solid var(--hair);
+      padding: clamp(56px, 9vh, 100px) 0 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fin-word {
+      font-family: var(--display);
+      font-size: clamp(34px, 8.5vw, 118px);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--fog-25);
+      margin-bottom: 36px;
+      user-select: none;
+    }
+
+    .fin-note {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--fog-40);
+      font-size: 15px;
+    }
+
+    .fin-credits {
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--fog-40);
+    }
+
+    .fin-credits a {
+      color: var(--fog-60);
+      border-bottom: 1px solid var(--hair);
+      padding-bottom: 2px;
+      transition: color .3s, border-color .3s;
+    }
+
+    .fin-credits a:hover {
+      color: var(--bench);
+      border-color: var(--bench);
+    }
+
+    .fin-sep {
+      margin: 0 10px;
+      color: var(--fog-25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rv {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .turn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="bar" id="bar">
+    <a class="wordmark" href="#top">JURIS·COUNSEL <span class="onair">ON AIR</span></a>
+    <div class="header-right">
+      <nav class="menu" id="navMenu">
+        <a href="#protocol">Protocol</a>
+        <a href="#prosecution">Advocates</a>
+        <a href="#bench">The Bench</a>
+        <a href="#arena">Live Arena</a>
+        <a href="https://github.com/Edwson/Juris-Counsel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-topline rv">
+          <span class="rule"></span>
+          <span class="mono-tag">US Federal Litigation · Live Adversarial Arena · FRE / FRCP / SCOTUS</span>
+        </div>
+
+        <h1 class="hero-title">
+          <div class="title-stack rv" style="--d:.1s">
+            <span class="side-pros">PROSECUTION</span>
+            <div class="versus-divider">
+              <span class="v-line"></span>
+              <div class="vs-seal">
+                <i class="ti ti-scale"></i>
+                <span>VERSUS</span>
+              </div>
+              <span class="v-line"></span>
+            </div>
+            <span class="side-def">DEFENSE</span>
+          </div>
+        </h1>
+
+        <div class="hero-grid rv" style="--d:.4s">
+          <p class="hero-desc">
+            Twenty elite legal agents seated for <em>trial warfare</em>. Stress-test case briefs,
+            depositions and oral arguments against cross-examiners, SCOTUS advocates and federal
+            judges — every objection ruled on, live.
+          </p>
+          <div class="hero-stats">
+            <div class="st-pros"><b>10</b><span class="mono-tag">Advocates</span></div>
+            <div class="st-def"><b>10</b><span class="mono-tag">Bench &amp; Strategy</span></div>
+            <div class="st-bench"><b>01</b><span class="mono-tag">Live Arena</span></div>
+          </div>
+        </div>
+
+        <div class="hero-ctas rv" style="--d:.55s">
+          <a class="btn btn-pros" href="#prosecution"><span>Meet the Advocates</span></a>
+          <a class="btn btn-def" href="#bench"><span>Approach the Bench</span></a>
+          <a class="btn btn-gold" href="#arena"><span>Enter Live Arena</span></a>
+        </div>
+      </div>
+
+      <!-- docket ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 · PROTOCOL ============ -->
+    <section class="block" id="protocol">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">The <span class="accent-gold">Protocol</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Exhibit 01 · Workflow</span>
+            <span class="mono-tag">4 Movements</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">Turn any AI model into opposing counsel. Four steps from selecting an agent to surviving
+          their adversarial review.</p>
+
+        <div class="steps">
+          <div class="step rv" style="--d:0s">
+            <div class="step-num">STEP / 01</div>
+            <h3>Select Counsel</h3>
+            <p>Choose from 20 specialists — ruthless cross-examiners, SCOTUS advocates, textualist judges, jury
+              psychologists.</p>
+          </div>
+          <div class="step rv" style="--d:.1s">
+            <div class="step-num">STEP / 02</div>
+            <h3>Export the Prompt</h3>
+            <p>Open any agent's case file and copy or download their structured system prompt — FRE &amp; FRCP rules
+              included.</p>
+          </div>
+          <div class="step rv" style="--d:.2s">
+            <div class="step-num">STEP / 03</div>
+            <h3>Seat the Agent</h3>
+            <p>Paste into Claude, ChatGPT, Gemini or Cursor as the system instruction. Opposing counsel takes the
+              podium.</p>
+          </div>
+          <div class="step rv" style="--d:.3s">
+            <div class="step-num">STEP / 04</div>
+            <h3>Face the Fire</h3>
+            <p>Submit briefs, motions or deposition transcripts. Every weakness gets found — before the real courtroom
+              finds it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01B · USER & DEPLOYMENT GUIDE ============ -->
+    <section class="block" id="deploy">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">How To Use <span class="accent-gold">&amp; Deploy</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Exhibit 01B · User Guide</span>
+            <span class="mono-tag">For Lawyers, Advisors &amp; Everyone</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">Zero technical experience required. Use these 20 Legal Master Agents directly inside your
+          favorite AI app — ChatGPT, Claude, Gemini, Perplexity, or Copilot.</p>
+
+        <!-- Supported AI Platform Logo Bar -->
+        <div class="platform-logo-bar rv">
+          <div class="platform-logo-badge"><img src="img/openai.png" alt="ChatGPT"> ChatGPT</div>
+          <div class="platform-logo-badge"><img src="img/claude.png" alt="Claude"> Claude</div>
+          <div class="platform-logo-badge"><img src="img/gemini.png" alt="Gemini"> Google Gemini</div>
+          <div class="platform-logo-badge"><img src="img/deepseek.png" alt="DeepSeek"> DeepSeek</div>
+          <div class="platform-logo-badge"><img src="img/perplexity.png" alt="Perplexity"> Perplexity</div>
+          <div class="platform-logo-badge"><img src="img/copilot.png" alt="Copilot"> Copilot</div>
+          <div class="platform-logo-badge"><img src="img/notebooklm.png" alt="NotebookLM"> NotebookLM</div>
+          <div class="platform-logo-badge"><img src="img/grok.png" alt="Grok"> Grok</div>
+        </div>
+
+        <div class="deploy-tabs rv">
+          <button class="deploy-tab-btn active" onclick="switchDeployTab('chatgpt', this)"><i
+              class="ti ti-brand-openai"></i> ChatGPT (Web &amp; Custom GPTs)</button>
+          <button class="deploy-tab-btn" onclick="switchDeployTab('claude', this)"><i class="ti ti-robot"></i> Claude
+            Desktop &amp; Web</button>
+          <button class="deploy-tab-btn" onclick="switchDeployTab('gemini', this)"><i class="ti ti-bolt"></i> Google
+            Gemini &amp; AI Studio</button>
+          <button class="deploy-tab-btn" onclick="switchDeployTab('perplexity', this)"><i class="ti ti-search"></i>
+            Perplexity &amp; Copilot</button>
+          <button class="deploy-tab-btn" onclick="switchDeployTab('offline', this)"><i class="ti ti-lock"></i> 100%
+            Offline Confidentiality</button>
+        </div>
+
+        <div class="deploy-content-box rv" id="deployContent">
+          <!-- JS Dynamic Plain-English Content -->
+        </div>
+
+        <!-- 3 Practical Everyday Use Cases -->
+        <div class="usecase-grid rv" style="margin-top:40px;">
+          <div class="usecase-card">
+            <div class="usecase-tag">FOR EVERYDAY CITIZENS &amp; BUSINESSES</div>
+            <div class="usecase-title"><i class="ti ti-file-text" style="color:var(--bench); margin-right:6px;"></i>
+              Contract &amp; Agreement Risk Audit</div>
+            <div class="usecase-desc">Upload any contract, non-compete, or lease agreement. Have the Corporate Litigator
+              audit it for hidden liability traps, unfair penalties, or ambiguous clauses before signing.</div>
+          </div>
+          <div class="usecase-card">
+            <div class="usecase-tag">FOR LAWYERS &amp; PARALEGALS</div>
+            <div class="usecase-title"><i class="ti ti-search" style="color:var(--bench); margin-right:6px;"></i>
+              Deposition &amp; Witness Stress-Test</div>
+            <div class="usecase-desc">Paste witness statements or affidavits. Let The Ruthless Cross-Examiner spot
+              perjury traps, internal timeline discrepancies, and prior inconsistent statements under FRE Rule 613.
+            </div>
+          </div>
+          <div class="usecase-card">
+            <div class="usecase-tag">FOR ADVOCATES &amp; LAW STUDENTS</div>
+            <div class="usecase-title"><i class="ti ti-building-monument"
+                style="color:var(--bench); margin-right:6px;"></i> Oral Argument &amp; Moot Court Drill</div>
+            <div class="usecase-desc">Rehearse appellate arguments before entering court. Practice answering tough
+              questions from Strict Textualist and Living Constitution Federal Judges before the real bench rules.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · ADVOCATES ============ -->
+    <section class="block" id="prosecution">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">Trial <span class="accent-pros">Advocates</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Chamber I · Dockets 01–10</span>
+            <span class="mono-tag">Offense &amp; Defense Counsel</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">Ten heavyweights of the well of the court — cross-examination, criminal defense,
+          corporate war, appellate strategy.</p>
+        <div class="grid" id="advocatesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE BENCH ============ -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">The <span class="accent-def">Bench</span> &amp; Strategy</h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Chamber II · Dockets 11–20</span>
+            <span class="mono-tag">Judges, Magistrates &amp; War Room</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">Textualist and living-constitution judges, evidentiary magistrates, jury consultants and
+          forensic strategists.</p>
+        <div class="grid" id="benchGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · LIVE ARENA ============ -->
+    <section class="block" id="arena">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">Live <span class="accent-gold">Arena</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Chamber III · Moot Court</span>
+            <span class="mono-tag">Adversarial Simulation</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">One case. Four minds. Watch prosecution, defense, bench and jury strategy collide in a
+          live-typed adversarial review.</p>
+
+        <div class="arena rv">
+          <div class="arena-head">
+            <div class="arena-case">
+              <h3>SEC v. Apex Tech Financials</h3>
+              <p>DOCKET № 26-CV-0424 · § 10(b) SECURITIES FRAUD · WIRE FRAUD · REVENUE RECOGNITION</p>
+            </div>
+            <button class="btn btn-gold" id="btnRunTrial"><span>▶ Run Live Trial</span></button>
+          </div>
+          <div class="arena-feed" id="arenaFeed"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="fin">
+    <div class="wrap">
+      <div class="fin-word">Juris·Counsel</div>
+      <p class="fin-note">Fiat justitia ruat caelum — let justice be done though the heavens fall.</p>
+      <p class="fin-credits">
+        <a href="https://github.com/Edwson/Juris-Counsel" target="_blank" rel="noopener">GitHub</a>
+        <span class="fin-sep">·</span>
+        Made by <a href="https://www.linkedin.com/in/ed-chen-saas/" target="_blank" rel="noopener">Ed Chen</a>
+        <span class="fin-sep">|</span>
+        Portfolio: <a href="https://edwson.com/" target="_blank" rel="noopener">edwson.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <dialog class="sheet" id="legalModal">
+    <div class="sheet-inner">
+      <div class="sheet-topline">
+        <div>
+          <span class="mono-tag" id="mRole" style="color:var(--bench);"></span>
+          <h2 class="sheet-name" id="mName"></h2>
+        </div>
+        <button class="sheet-close" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-quote" id="mQuote"></p>
+      <div class="sheet-code" id="mCode"></div>
+      <div class="sheet-actions">
+        <button class="btn btn-gold" id="btnCopyPrompt"><span>Copy System Prompt</span></button>
+        <a class="btn btn-def" id="btnDownloadMD" href="#" download><span>Download Agent .md</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* ================= AGENTS ================= */
+    const AGENTS = [
+      { id: 1, name: "The Ruthless Cross-Examiner", role: "Trial Master", focus: "Witness Impeachment · FRE 613 Traps", quote: "Cross-examination is the greatest legal engine ever invented for the discovery of truth.", slug: "ruthless_cross_examiner", chamber: "advocate", side: "pros" },
+      { id: 2, name: "The SCOTUS Advocate", role: "Appellate Heavyweight", focus: "Constitutional Law · Stare Decisis", quote: "Equal Justice Under Law.", slug: "scotus_advocate", chamber: "advocate", side: "def" },
+      { id: 3, name: "The Federal Prosecutor", role: "Prosecutorial Master · AUSA", focus: "RICO · Wire Fraud · Grand Jury", quote: "Justice must be done, without fear or favor.", slug: "federal_prosecutor", chamber: "advocate", side: "pros" },
+      { id: 4, name: "Criminal Defense Strategist", role: "Defense Attorney", focus: "Constitutional Motions · Reasonable Doubt", quote: "Presumption of innocence is the bedrock of liberty.", slug: "criminal_defense", chamber: "advocate", side: "def" },
+      { id: 5, name: "BigLaw Corporate Litigator", role: "Corporate Counsel", focus: "SEC · M&A · Antitrust Defense", quote: "Litigation is business carried out by legal means.", slug: "corporate_litigator", chamber: "advocate", side: "def" },
+      { id: 6, name: "IP & Patent Trial Veteran", role: "IP Counsel", focus: "Federal Circuit · Patent Claims", quote: "A patent claim boundary is written in words, but defended in technology.", slug: "ip_patent_veteran", chamber: "advocate", side: "pros" },
+      { id: 7, name: "Class Action Heavyweight", role: "Plaintiff Lead", focus: "MDL · Consumer Protection Torts", quote: "Justice for millions changes entire industries.", slug: "class_action_plaintiff", chamber: "advocate", side: "pros" },
+      { id: 8, name: "Appellate & Writ Specialist", role: "Appellate Lead", focus: "Circuit Appeals · Interlocutory Writs", quote: "Appeals are won on the trial record.", slug: "appellate_specialist", chamber: "advocate", side: "def" },
+      { id: 9, name: "Corporate ADR Arbitrator", role: "Neutral Arbitrator", focus: "AAA / ICC Settlement Negotiations", quote: "Compromise in commercial disputes saves fortunes.", slug: "adr_arbitrator", chamber: "advocate", side: "bench" },
+      { id: 10, name: "Deposition Prep Coach", role: "Trial Coach", focus: "Witness Protection · Deposition Traps", quote: "Answer only what is asked; volunteer nothing.", slug: "deposition_coach", chamber: "advocate", side: "def" },
+
+      { id: 11, name: "Strict Textualist Judge", role: "Federal Bench", focus: "Scalia Textualism · Originalism", quote: "The law as written is the law as enforced.", slug: "textualist_judge", chamber: "bench", side: "bench" },
+      { id: 12, name: "Living Constitution Judge", role: "Federal Bench", focus: "Societal Impact · Legislative Purpose", quote: "Justice is not a museum piece; it lives in the present.", slug: "living_constitution_judge", chamber: "bench", side: "bench" },
+      { id: 13, name: "The Evidentiary Magistrate", role: "Magistrate Bench", focus: "FRE 403 · Daubert Rule 702 Audits", quote: "Without admissible evidence, assertion is merely noise.", slug: "evidentiary_magistrate", chamber: "bench", side: "bench" },
+      { id: 14, name: "Congressional Oversight Counsel", role: "Hearing Counsel", focus: "Subpoena · 5th Amendment Protection", quote: "Protect your client's rights under congressional glare.", slug: "congressional_counsel", chamber: "bench", side: "def" },
+      { id: 15, name: "Trial Jury Consultant", role: "Behavioral Strategist", focus: "Jury Selection · Storytelling Psychology", quote: "Jurors do not judge facts; they judge stories.", slug: "jury_consultant", chamber: "bench", side: "pros" },
+      { id: 16, name: "Contractual Damages Auditor", role: "Forensic Accountant", focus: "Loss Quantification · Audit Evidence", quote: "Numbers do not lie when subjected to forensic accounting.", slug: "damages_auditor", chamber: "bench", side: "def" },
+      { id: 17, name: "Regulatory Defense Expert", role: "Regulatory Counsel", focus: "FTC · EPA · FDA Enforcement", quote: "Challenge agency overreach at the statutory boundary.", slug: "regulatory_defense", chamber: "bench", side: "def" },
+      { id: 18, name: "Employment Law Litigator", role: "Employment Counsel", focus: "Title VII · Non-Compete Wars", quote: "Documented performance records decide employment trials.", slug: "employment_litigator", chamber: "bench", side: "pros" },
+      { id: 19, name: "White-Collar Investigator", role: "Forensic Lead", focus: "Wire Fraud · FCPA Bribery Paper Trails", quote: "Paper trails leave indelible footprints.", slug: "forensic_investigator", chamber: "bench", side: "pros" },
+      { id: 20, name: "Litigation PR Strategist", role: "PR & Gag Order Lead", focus: "Public Opinion · Sub Judice Strategy", quote: "Balance trial gag orders with strategic public narrative.", slug: "litigation_pr_strategist", chamber: "bench", side: "def" }
+    ];
+
+    /* ================= TICKER ================= */
+    (function () {
+      const items = [
+        '<i>DOCKET 26-CV-0424</i> SEC v. Apex Tech — motion to dismiss pending',
+        '<span class="t-pros">PROSECUTION</span> exhibit 14 admitted under FRE 803(6)',
+        '<span class="t-def">DEFENSE</span> objection sustained — leading the witness',
+        '<i>FRE 702</i> Daubert hearing scheduled',
+        '<span class="t-pros">AUSA</span> moves for judicial notice — FRE 201',
+        '<span class="t-def">COUNSEL</span> invokes work-product privilege',
+        '<i>SCOTUS</i> cert. granted — circuit split resolved',
+        '<i>VOIR DIRE</i> juror № 7 struck for cause'
+      ];
+      const html = items.map(t => `<span>${t}</span>`).join('');
+      document.getElementById('tickerTrack').innerHTML = html + html;
+    })();
+
+    /* ================= GRIDS ================= */
+    function renderGrids() {
+      const advGrid = document.getElementById('advocatesGrid');
+      const benchGrid = document.getElementById('benchGrid');
+      AGENTS.forEach((a, i) => {
+        const el = document.createElement('article');
+        el.className = `card rv is-${a.side}`;
+        el.style.setProperty('--d', `${(i % 3) * .08}s`);
+        const sideLabel = a.side === 'pros' ? 'Offense' : a.side === 'def' ? 'Defense' : 'Neutral';
+        el.innerHTML = `
+          <div class="card-ghost">${String(a.id).padStart(2, '0')}</div>
+          <div class="card-docket">
+            <span class="card-no">DOCKET ${String(a.id).padStart(2, '0')}</span>
+            <span class="card-side">${sideLabel}</span>
+          </div>
+          <div class="card-role">${a.role}</div>
+          <h3 class="card-name">${a.name}</h3>
+          <div class="card-focus">${a.focus}</div>
+          <p class="card-quote">"${a.quote}"</p>
+          <div class="card-cta"><span>Open Case File</span><span class="arr">→</span></div>
+        `;
+        el.addEventListener('click', () => openAgentModal(a.id));
+        (a.chamber === 'advocate' ? advGrid : benchGrid).appendChild(el);
+      });
+      observeReveals();
+    }
+
+    /* ================= MODAL ================= */
+    const modal = document.getElementById('legalModal');
+    let currentAgent = null;
+
+    function openAgentModal(id) {
+      const a = AGENTS.find(x => x.id === id);
+      if (!a) return;
+      currentAgent = a;
+      document.getElementById('mRole').textContent = `DOCKET ${String(a.id).padStart(2, '0')} · ${a.role.toUpperCase()}`;
+      document.getElementById('mName').textContent = a.name;
+      document.getElementById('mQuote').textContent = `"${a.quote}"`;
+      document.getElementById('mCode').textContent =
+        `[JURIS-COUNSEL SYSTEM PROMPT]
+You embody ${a.name}, an elite specialist in US Federal Litigation.
+Role Focus: ${a.focus}
+Core Rule: Adhere strictly to FRE, FRCP, and US jurisprudence in evaluating case briefs, motions, and deposition transcripts. Identify every exploitable weakness before opposing counsel does.`;
+      const dl = document.getElementById('btnDownloadMD');
+      dl.href = `skills/${a.slug}_Agent.md`;
+      dl.setAttribute('download', `${a.slug}_Agent.md`);
+      modal.showModal();
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+    document.getElementById('btnCopyPrompt').addEventListener('click', () => {
+      const text = document.getElementById('mCode').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopyPrompt').querySelector('span');
+        btn.textContent = '✓ Copied';
+        setTimeout(() => btn.textContent = 'Copy System Prompt', 2000);
+      });
+    });
+
+    /* ================= LIVE ARENA ================= */
+    const TRIAL = [
+      { side: 'pros', role: 'Federal Prosecutor', name: 'AUSA Federal Lead', text: "The CFO's internal emails clearly establish knowledge of revenue inflation under 15 U.S.C. § 78j(b). Intent is proven beyond a reasonable doubt.", stamp: null },
+      { side: 'def', role: 'Criminal Defense', name: 'Defense Strategist', text: "Objection! The CFO relied entirely on audited advice from external accountants. Good-faith reliance negates fraudulent intent as a matter of law.", stamp: { text: 'OBJECTION', color: 'var(--def)' } },
+      { side: 'bench', role: 'Textualist Judge', name: 'Hon. District Judge', text: "Under the plain language of Rule 10b-5, scienter requires severe recklessness or conscious intent. Objection sustained. I will hear oral argument on the Motion to Dismiss.", stamp: { text: 'SUSTAINED', color: 'var(--bench)' } },
+      { side: 'pros', role: 'Jury Consultant', name: 'Behavioral Lead', text: "To a jury, technical accounting rules are confusing. The defense must focus on the CFO's personal integrity — jurors do not judge facts; they judge stories.", stamp: null }
+    ];
+
+    const feed = document.getElementById('arenaFeed');
+    let trialRunning = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function typeText(el, text, speed = 14) {
+      return new Promise(resolve => {
+        if (reduceMotion) { el.textContent = text; resolve(); return; }
+        const caret = document.createElement('span');
+        caret.className = 'caret';
+        let i = 0;
+        (function tick() {
+          el.textContent = text.slice(0, i);
+          el.appendChild(caret);
+          i++;
+          if (i <= text.length) setTimeout(tick, speed);
+          else { caret.remove(); resolve(); }
+        })();
+      });
+    }
+
+    function dropStamp(conf) {
+      const s = document.createElement('div');
+      s.className = 'stamp';
+      s.textContent = conf.text;
+      s.style.color = conf.color;
+      s.style.right = `${8 + Math.random() * 18}%`;
+      s.style.top = `${20 + Math.random() * 45}%`;
+      document.querySelector('.arena').appendChild(s);
+      setTimeout(() => s.remove(), 3800);
+    }
+
+    async function runTrial() {
+      if (trialRunning) return;
+      trialRunning = true;
+      feed.innerHTML = '';
+      for (const t of TRIAL) {
+        const el = document.createElement('div');
+        el.className = `turn t-${t.side}`;
+        el.innerHTML = `
+          <div class="turn-side">
+            <span class="turn-role">${t.role}</span>
+            <span class="turn-name">${t.name}</span>
+          </div>
+          <p class="turn-text"></p>
+        `;
+        feed.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        await typeText(el.querySelector('.turn-text'), `"${t.text}"`);
+        if (t.stamp) dropStamp(t.stamp);
+        await new Promise(r => setTimeout(r, reduceMotion ? 0 : 350));
+      }
+      trialRunning = false;
+      document.querySelector('#btnRunTrial span').textContent = '↻ Replay Trial';
+    }
+
+    document.getElementById('btnRunTrial').addEventListener('click', runTrial);
+
+    /* static first render (no typing) so section isn't empty */
+    (function staticRender() {
+      TRIAL.forEach(t => {
+        const el = document.createElement('div');
+        el.className = `turn t-${t.side} show`;
+        el.innerHTML = `
+          <div class="turn-side">
+            <span class="turn-role">${t.role}</span>
+            <span class="turn-name">${t.name}</span>
+          </div>
+          <p class="turn-text">"${t.text}"</p>
+        `;
+        feed.appendChild(el);
+      });
+    })();
+
+    /* ================= HEADER ================= */
+    let lastY = 0;
+    const bar = document.getElementById('bar');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      bar.classList.toggle('solid', y > 60);
+      bar.classList.toggle('hide', y > 520 && y > lastY);
+      lastY = y;
+    }, { passive: true });
+
+    /* mobile menu */
+    const navMenu = document.getElementById('navMenu');
+    document.getElementById('menuToggle').addEventListener('click', e => {
+      e.stopPropagation();
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    /* ================= REVEALS ================= */
+    let io;
+    function observeReveals() {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    }
+
+    /* ================= DEPLOYMENT GUIDES (USER-FRIENDLY & TABLER ICONS) ================= */
+    const DEPLOY_GUIDES = {
+      chatgpt: {
+        title: '<i class="ti ti-brand-openai" style="color:var(--bench); margin-right:8px;"></i> Using with ChatGPT (Web, Mobile App & Custom GPTs)',
+        steps: [
+          "Click 'Inspect & Export Prompt' on any legal agent below and copy their System Prompt.",
+          "Open ChatGPT (chatgpt.com) and click on your Profile -> 'Customize ChatGPT' (or 'My GPTs').",
+          "Paste the prompt into 'Custom Instructions' so ChatGPT acts as your dedicated Legal Advisor.",
+          "Upload your PDF contract, lease, or court document into the chat and ask: 'Analyze this document for hidden liability traps.'"
+        ],
+        tip: "Pro Tip: You can also create a private Custom GPT for your law firm or family by pasting the prompt into GPT Builder!"
+      },
+      claude: {
+        title: '<i class="ti ti-robot" style="color:var(--bench); margin-right:8px;"></i> Using with Claude Desktop & Web (Anthropic)',
+        steps: [
+          "Click 'Inspect & Export Prompt' on your chosen Legal Master Agent.",
+          "Open Claude (claude.ai) and start a new Chat or create a Project named 'Legal Advice'.",
+          "Paste the System Prompt into the project instructions.",
+          "Attach any PDF, Word brief, or deposition transcript and ask Claude to stress-test your arguments."
+        ],
+        tip: "Pro Tip: Claude is exceptional at analyzing long 100+ page contracts and court transcripts with deep nuance."
+      },
+      gemini: {
+        title: '<i class="ti ti-bolt" style="color:var(--bench); margin-right:8px;"></i> Using with Google Gemini & NotebookLM',
+        steps: [
+          "Copy the System Prompt from any of the 20 Legal Master Agents below.",
+          "Open Gemini (gemini.google.com) or NotebookLM (notebooklm.google.com).",
+          "Paste the prompt into the System Instructions or initial chat prompt.",
+          "Upload your case files or documents for instant multi-page legal analysis."
+        ],
+        tip: "Pro Tip: NotebookLM lets you upload multiple legal PDFs and generate audio briefings or study guides automatically!"
+      },
+      perplexity: {
+        title: '<i class="ti ti-search" style="color:var(--bench); margin-right:8px;"></i> Using with Perplexity, Copilot & Grok',
+        steps: [
+          "Copy the System Prompt of the Legal Agent you want to consult.",
+          "Open Perplexity AI, Microsoft Copilot, or xAI Grok.",
+          "Paste the prompt followed by your legal question or contract excerpt.",
+          "Get instant legal research, statute citations, and critical risk evaluations."
+        ],
+        tip: "Pro Tip: Perplexity will automatically cite real US statutory codes and recent case law precedents!"
+      },
+      offline: {
+        title: '<i class="ti ti-lock" style="color:var(--bench); margin-right:8px;"></i> 100% Offline Confidentiality (For Sensitive Client Data)',
+        steps: [
+          "Download local AI apps like LM Studio (lmstudio.ai) or Ollama (ollama.com).",
+          "Download DeepSeek R1 or Llama 3 models to run 100% locally on your computer.",
+          "Paste the Legal Agent System Prompt into the System Prompt box.",
+          "Analyze confidential client contracts or sensitive court files with ZERO internet connection and complete privacy."
+        ],
+        tip: "100% Attorney-Client Privilege Compliant: No data ever leaves your computer."
+      }
+    };
+
+    function switchDeployTab(key, btn) {
+      document.querySelectorAll('.deploy-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const g = DEPLOY_GUIDES[key];
+      if (!g) return;
+      const box = document.getElementById('deployContent');
+      box.innerHTML = `
+        <h3 style="font-family:var(--grotesk); font-size:19px; color:#fff; text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center;">${g.title}</h3>
+        <ul class="deploy-steps-list">
+          ${g.steps.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+        <div style="background:var(--void); border:1px solid var(--hair); border-left:3px solid var(--bench); padding:16px; border-radius:4px; font-size:13.5px; color:var(--fog-60); margin-top:16px; display:flex; align-items:center; gap:8px;">
+          <i class="ti ti-bulb" style="color:var(--bench); font-size:18px; flex-shrink:0;"></i>
+          <div><strong style="color:var(--bench);">User Tip:</strong> ${g.tip}</div>
+        </div>
+      `;
+    }
+
+    /* ================= INIT ================= */
+    renderGrids();
+    observeReveals();
+    switchDeployTab('chatgpt');
+  </script>
+
+</body>
+
+</html>
