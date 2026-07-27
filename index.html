@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JURIS-COUNSEL · Live Adversarial Trial Arena</title>
   <meta name="description"
-    content="Twenty elite legal agents — prosecution vs defense, judged from the bench. A live adversarial arena for stress-testing case briefs under FRE, FRCP and SCOTUS jurisprudence.">
+    content="Twenty-seven elite legal agents — prosecution vs defense, judged from the bench. A live adversarial arena for stress-testing case briefs under FRE, FRCP and SCOTUS jurisprudence.">
   <meta name="theme-color" content="#08080a">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2308080a%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C9A961%22 font-family=%22Georgia%22>§</text></svg>">
@@ -268,7 +268,7 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-    .hero-stats .st-pros b, .hero-stats .st-def b, .hero-stats .st-bench b { color: var(--ink); }
+    .hero-stats .st-pros b, .hero-stats .st-def b, .hero-stats .st-counsel b, .hero-stats .st-bench b { color: var(--ink); }
 
     .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(38px, 5.5vh, 56px); padding-bottom: clamp(52px, 8vh, 86px); }
 
@@ -277,9 +277,11 @@
       .hero-topline .rule, .hero-topline::after { display: none; }
       .hero-topline { justify-content: center; }
       /* wrapped ledger cells inherited a stray divider from the row above */
-      .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); }
       .hero-stats div { padding: 16px 8px; }
       .hero-stats div + div { border-left: 1px solid var(--rule); }
+      .hero-stats div:nth-child(odd) { border-left: 0; }
+      .hero-stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
       .hero-ctas .btn { flex: 1 1 100%; }
     }
 
@@ -422,6 +424,22 @@
     .usecase-tag { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
     .usecase-title { margin-top: 12px; font-family: var(--serif); font-size: 1.16rem; font-weight: 600; color: var(--ink); }
     .usecase-desc { margin-top: 10px; font-size: .93rem; line-height: 1.7; color: var(--ink2); }
+
+    /* ============ SCENARIO ROUTER ============ */
+    .router-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(34px, 5vh, 52px); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+    @media (max-width: 1000px) { .router-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .router-grid { grid-template-columns: 1fr; } }
+    .router-card { display: flex; flex-direction: column; padding: 24px clamp(18px, 2vw, 26px) 26px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transition: background .22s; }
+    .router-card:hover { background: var(--navy-soft); }
+    .router-sit { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .router-k { margin-top: 16px; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
+    .router-who { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .router-chip { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink2); border: 1px solid var(--rule2); padding: 4px 9px; text-align: left; transition: border-color .18s, color .18s, background .18s; }
+    .router-chip:hover { border-color: var(--navy); color: var(--navy); background: #fff; }
+    .router-prompt { margin-top: auto; padding-top: 16px; }
+    .router-prompt code { display: block; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: var(--ink2); background: rgba(20, 24, 31, .04); border-left: 2px solid var(--rule2); padding: 11px 13px; white-space: pre-wrap; }
+    .router-copy { margin-top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--rule2); padding-bottom: 2px; transition: color .18s, border-color .18s; }
+    .router-copy:hover { color: var(--navy); border-color: var(--navy); }
 
     /* ============ DEPLOY ============ */
     .deploy-tabs { display: flex; flex-wrap: wrap; gap: 0; margin-top: clamp(30px, 4.5vh, 46px); border-bottom: 1px solid var(--rule); }
@@ -720,20 +738,20 @@
   <meta name="keywords" content="Juris-Counsel, adversarial legal agents, AI legal sparring partner, trial arena, The Ruthless Cross-Examiner, The SCOTUS Advocate, The Federal Prosecutor, Criminal Defense Strategist, BigLaw Corporate Litigator, IP &amp; Patent Trial Veteran, Class Action Heavyweight, Appellate &amp; Writ Specialist, Corporate ADR Arbitrator, Deposition Prep Coach, Strict Textualist Judge, Living Constitution Judge, The Evidentiary Magistrate, Congressional Oversight Counsel, Trial Jury Consultant, Contractual Damages Auditor, Regulatory Defense Expert, Employment Law Litigator, White-Collar Investigator, Litigation PR Strategist, Federal Rules of Evidence, FRCP, cross-examination practice, mock trial AI, downloadable system prompts, LLM agents, Ed Chen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://edwson.com/Juris-Counsel/index.html">
-  <meta property="og:title" content="Juris-Counsel — Twenty Adversarial Legal Minds, as Downloadable AI Agents">
-  <meta property="og:description" content="Twenty adversarial legal minds — prosecution, defense and the bench — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.">
+  <meta property="og:title" content="Juris-Counsel — Twenty-Seven Adversarial Legal Minds, as Downloadable AI Agents">
+  <meta property="og:description" content="Twenty-seven adversarial legal minds — prosecution, defense, the bench and specialist practice counsel — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.">
   <meta property="og:image" content="https://edwson.com/Juris-Counsel/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Juris-Counsel — Live Adversarial Trial Arena">
-  <meta name="twitter:description" content="Twenty adversarial legal minds — prosecution, defense and the bench — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.">
+  <meta name="twitter:description" content="Twenty-seven adversarial legal minds — prosecution, defense, the bench and specialist practice counsel — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.">
   <meta name="twitter:image" content="https://edwson.com/Juris-Counsel/img/og.png">
   <link rel="alternate" type="text/plain" href="https://edwson.com/llms.txt" title="LLM-readable site guide">
   <link rel="alternate" hreflang="en" href="https://edwson.com/Juris-Counsel/index.html">
   <link rel="alternate" hreflang="x-default" href="https://edwson.com/Juris-Counsel/index.html">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://edwson.com/Juris-Counsel/index.html", "url": "https://edwson.com/Juris-Counsel/index.html", "name": "Juris-Counsel — Live Adversarial Trial Arena", "description": "Twenty adversarial legal minds — prosecution, defense and the bench — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.", "inLanguage": "en", "author": {"@type": "Person", "name": "Ed Chen", "url": "https://edwson.com/", "sameAs": ["https://www.linkedin.com/in/ed-chen-saas/", "https://github.com/Edwson"]}, "isPartOf": {"@type": "WebSite", "name": "Ed Chen — Portfolio", "url": "https://edwson.com/"}, "license": "https://edwson.com/Juris-Counsel/LICENSE", "mainEntity": {"@type": "ItemList", "name": "The twenty masters", "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "CreativeWork", "name": "The Ruthless Cross-Examiner Agent", "url": "https://edwson.com/Juris-Counsel/skills/ruthless_cross_examiner_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "CreativeWork", "name": "The SCOTUS Advocate Agent", "url": "https://edwson.com/Juris-Counsel/skills/scotus_advocate_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "CreativeWork", "name": "The Federal Prosecutor Agent", "url": "https://edwson.com/Juris-Counsel/skills/federal_prosecutor_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "CreativeWork", "name": "Criminal Defense Strategist Agent", "url": "https://edwson.com/Juris-Counsel/skills/criminal_defense_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "CreativeWork", "name": "BigLaw Corporate Litigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/corporate_litigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "CreativeWork", "name": "IP & Patent Trial Veteran Agent", "url": "https://edwson.com/Juris-Counsel/skills/ip_patent_veteran_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "CreativeWork", "name": "Class Action Heavyweight Agent", "url": "https://edwson.com/Juris-Counsel/skills/class_action_plaintiff_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "CreativeWork", "name": "Appellate & Writ Specialist Agent", "url": "https://edwson.com/Juris-Counsel/skills/appellate_specialist_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "CreativeWork", "name": "Corporate ADR Arbitrator Agent", "url": "https://edwson.com/Juris-Counsel/skills/adr_arbitrator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "CreativeWork", "name": "Deposition Prep Coach Agent", "url": "https://edwson.com/Juris-Counsel/skills/deposition_coach_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "CreativeWork", "name": "Strict Textualist Judge Agent", "url": "https://edwson.com/Juris-Counsel/skills/textualist_judge_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "CreativeWork", "name": "Living Constitution Judge Agent", "url": "https://edwson.com/Juris-Counsel/skills/living_constitution_judge_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "CreativeWork", "name": "The Evidentiary Magistrate Agent", "url": "https://edwson.com/Juris-Counsel/skills/evidentiary_magistrate_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "CreativeWork", "name": "Congressional Oversight Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/congressional_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "CreativeWork", "name": "Trial Jury Consultant Agent", "url": "https://edwson.com/Juris-Counsel/skills/jury_consultant_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "CreativeWork", "name": "Contractual Damages Auditor Agent", "url": "https://edwson.com/Juris-Counsel/skills/damages_auditor_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "CreativeWork", "name": "Regulatory Defense Expert Agent", "url": "https://edwson.com/Juris-Counsel/skills/regulatory_defense_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "CreativeWork", "name": "Employment Law Litigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/employment_litigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "CreativeWork", "name": "White-Collar Investigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/forensic_investigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "CreativeWork", "name": "Litigation PR Strategist Agent", "url": "https://edwson.com/Juris-Counsel/skills/litigation_pr_strategist_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}]}, "dateModified": "2026-07-25"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://edwson.com/Juris-Counsel/index.html", "url": "https://edwson.com/Juris-Counsel/index.html", "name": "Juris-Counsel — Live Adversarial Trial Arena", "description": "Twenty-seven adversarial legal minds — prosecution, defense, the bench and specialist practice counsel — rebuilt as downloadable AI agents on the real machinery of U.S. litigation (FRE, FRCP, SCOTUS precedent). Convene a live arena and stress-test a brief before a real adversary does. Fictional composites; not legal advice.", "inLanguage": "en", "author": {"@type": "Person", "name": "Ed Chen", "url": "https://edwson.com/", "sameAs": ["https://www.linkedin.com/in/ed-chen-saas/", "https://github.com/Edwson"]}, "isPartOf": {"@type": "WebSite", "name": "Ed Chen — Portfolio", "url": "https://edwson.com/"}, "license": "https://edwson.com/Juris-Counsel/LICENSE", "mainEntity": {"@type": "ItemList", "name": "The twenty-seven masters", "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "CreativeWork", "name": "The Ruthless Cross-Examiner Agent", "url": "https://edwson.com/Juris-Counsel/skills/ruthless_cross_examiner_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "CreativeWork", "name": "The SCOTUS Advocate Agent", "url": "https://edwson.com/Juris-Counsel/skills/scotus_advocate_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "CreativeWork", "name": "The Federal Prosecutor Agent", "url": "https://edwson.com/Juris-Counsel/skills/federal_prosecutor_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "CreativeWork", "name": "Criminal Defense Strategist Agent", "url": "https://edwson.com/Juris-Counsel/skills/criminal_defense_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "CreativeWork", "name": "BigLaw Corporate Litigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/corporate_litigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "CreativeWork", "name": "IP & Patent Trial Veteran Agent", "url": "https://edwson.com/Juris-Counsel/skills/ip_patent_veteran_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "CreativeWork", "name": "Class Action Heavyweight Agent", "url": "https://edwson.com/Juris-Counsel/skills/class_action_plaintiff_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "CreativeWork", "name": "Appellate & Writ Specialist Agent", "url": "https://edwson.com/Juris-Counsel/skills/appellate_specialist_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "CreativeWork", "name": "Corporate ADR Arbitrator Agent", "url": "https://edwson.com/Juris-Counsel/skills/adr_arbitrator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "CreativeWork", "name": "Deposition Prep Coach Agent", "url": "https://edwson.com/Juris-Counsel/skills/deposition_coach_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "CreativeWork", "name": "Strict Textualist Judge Agent", "url": "https://edwson.com/Juris-Counsel/skills/textualist_judge_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "CreativeWork", "name": "Living Constitution Judge Agent", "url": "https://edwson.com/Juris-Counsel/skills/living_constitution_judge_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "CreativeWork", "name": "The Evidentiary Magistrate Agent", "url": "https://edwson.com/Juris-Counsel/skills/evidentiary_magistrate_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "CreativeWork", "name": "Congressional Oversight Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/congressional_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "CreativeWork", "name": "Trial Jury Consultant Agent", "url": "https://edwson.com/Juris-Counsel/skills/jury_consultant_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "CreativeWork", "name": "Contractual Damages Auditor Agent", "url": "https://edwson.com/Juris-Counsel/skills/damages_auditor_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "CreativeWork", "name": "Regulatory Defense Expert Agent", "url": "https://edwson.com/Juris-Counsel/skills/regulatory_defense_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "CreativeWork", "name": "Employment Law Litigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/employment_litigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "CreativeWork", "name": "White-Collar Investigator Agent", "url": "https://edwson.com/Juris-Counsel/skills/forensic_investigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "CreativeWork", "name": "Litigation PR Strategist Agent", "url": "https://edwson.com/Juris-Counsel/skills/litigation_pr_strategist_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "CreativeWork", "name": "Labor & Union Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/labor_union_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 22, "item": {"@type": "CreativeWork", "name": "Corporate Governance Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/corporate_governance_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 23, "item": {"@type": "CreativeWork", "name": "Children's Privacy & COPPA Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/childrens_privacy_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 24, "item": {"@type": "CreativeWork", "name": "Data Privacy & Cyber Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/data_privacy_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 25, "item": {"@type": "CreativeWork", "name": "Cross-Border Litigation Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/cross_border_litigator_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 26, "item": {"@type": "CreativeWork", "name": "AI & Emerging Technology Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/ai_governance_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}, {"@type": "ListItem", "position": 27, "item": {"@type": "CreativeWork", "name": "Immigration & Removal Defense Counsel Agent", "url": "https://edwson.com/Juris-Counsel/skills/immigration_counsel_Agent.md", "encodingFormat": "text/markdown", "genre": "Adversarial legal reasoning framework", "isPartOf": {"@id": "https://edwson.com/Juris-Counsel/index.html"}}}]}, "dateModified": "2026-07-27"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ed Chen", "item": "https://edwson.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://edwson.com/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Juris-Counsel", "item": "https://edwson.com/Juris-Counsel/index.html"}]}</script>
 </head>
 
@@ -745,8 +763,10 @@
     <div class="header-right">
       <nav class="menu" id="navMenu">
         <a href="#protocol">Protocol</a>
+        <a href="#router">Find Counsel</a>
         <a href="#prosecution">Advocates</a>
         <a href="#bench">The Bench</a>
+        <a href="#counsel">Specialist Counsel</a>
         <a href="#record">The File</a>
         <a href="#arena">Live Arena</a>
         <a href="https://github.com/Edwson/Juris-Counsel" target="_blank" rel="noopener">GitHub</a>
@@ -775,7 +795,7 @@
             <span class="hero-rule"></span>
             <span class="hero-mark">Juris<span class="hero-mark__dot">·</span>Counsel</span>
             <span class="hero-rule hero-rule--thin"></span>
-            <span class="hero-sub">Twenty adversarial minds, convened — so the argument meets its
+            <span class="hero-sub">Twenty-seven adversarial minds, convened — so the argument meets its
               hardest reader here, and not across the aisle.</span>
           </div>
         </h1>
@@ -789,6 +809,7 @@
           <div class="hero-stats">
             <div class="st-pros"><b>10</b><span class="mono-tag">Advocates</span></div>
             <div class="st-def"><b>10</b><span class="mono-tag">Bench &amp; Strategy</span></div>
+            <div class="st-counsel"><b>07</b><span class="mono-tag">Specialist Counsel</span></div>
             <div class="st-bench"><b>01</b><span class="mono-tag">Live Arena</span></div>
           </div>
         </div>
@@ -823,7 +844,7 @@
           <div class="step rv" style="--d:0s">
             <div class="step-num">STEP / 01</div>
             <h3>Select Counsel</h3>
-            <p>Choose from 20 specialists — ruthless cross-examiners, SCOTUS advocates, textualist judges, jury
+            <p>Choose from 27 specialists — ruthless cross-examiners, SCOTUS advocates, textualist judges, jury
               psychologists.</p>
           </div>
           <div class="step rv" style="--d:.1s">
@@ -858,7 +879,7 @@
             <span class="mono-tag">For Lawyers, Advisors &amp; Everyone</span>
           </div>
         </div>
-        <p class="sec-desc rv">Zero technical experience required. Use these 20 Legal Master Agents directly inside your
+        <p class="sec-desc rv">Zero technical experience required. Use these 27 Legal Master Agents directly inside your
           favorite AI app — ChatGPT, Claude, Gemini, Perplexity, or Copilot.</p>
 
         <!-- Supported AI Platform Logo Bar -->
@@ -918,6 +939,132 @@
       </div>
     </section>
 
+    <!-- ============ SCENARIO ROUTER ============ -->
+    <section class="block" id="router">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">Which Counsel <span class="accent-gold">Do I Need?</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Exhibit 01C · Scenario router</span>
+            <span class="mono-tag">Situation → Master → Starter prompt</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">The question people actually ask is not <em>what is this</em> but <em>where do I
+          start</em>. Find the row closest to your situation, open the case files it names, and paste the starter
+          prompt above your own document. Nothing here is legal advice.</p>
+        <div class="router-grid rv">
+          <article class="router-card">
+            <div class="router-sit">I was fired, demoted, or pushed out of my job</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="18">18 · Employment Law Litigator</button><button class="router-chip" data-agent="21">21 · Labor & Union Counsel</button><button class="router-chip" data-agent="10">10 · Deposition Prep Coach</button></div>
+            <div class="router-prompt">
+              <code>Act as the Employment Law Litigator. Below is a dated timeline of what happened at my job and the messages I still have. Tell me which claims are actually plausible on these facts, which facts are missing, and what my employer's strongest answer would be.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">My workplace is organising, or we're at the bargaining table</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="21">21 · Labor & Union Counsel</button><button class="router-chip" data-agent="22">22 · Corporate Governance Counsel</button><button class="router-chip" data-agent="9">09 · Corporate ADR Arbitrator</button></div>
+            <div class="router-prompt">
+              <code>Act as Labor & Union Counsel. Here is what management and the organising committee have each said and done. Flag anything that reads as an unfair labor practice under NLRA § 8, and tell me what the Board would look at first.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I'm signing, drafting, or fighting over a commercial contract</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="16">16 · Contractual Damages Auditor</button><button class="router-chip" data-agent="5">05 · BigLaw Corporate Litigator</button><button class="router-chip" data-agent="9">09 · Corporate ADR Arbitrator</button></div>
+            <div class="router-prompt">
+              <code>Act as the Contractual Damages Auditor. Read the agreement below clause by clause. Identify every provision that shifts risk onto me, every ambiguity a counterparty could exploit, and what my realistic exposure looks like if this goes wrong.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I sit on a board, or I run a company and worry about my duties</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="22">22 · Corporate Governance Counsel</button><button class="router-chip" data-agent="17">17 · Regulatory Defense Expert</button><button class="router-chip" data-agent="19">19 · White-Collar Investigator</button></div>
+            <div class="router-prompt">
+              <code>Act as Corporate Governance Counsel. Here is how our board handles oversight, minutes, and escalation of bad news. Stress-test it as a plaintiff would in a Caremark claim, and tell me what the record would fail to show.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">My product or service collects personal data</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="24">24 · Data Privacy & Cyber Counsel</button><button class="router-chip" data-agent="17">17 · Regulatory Defense Expert</button><button class="router-chip" data-agent="7">07 · Class Action Heavyweight</button></div>
+            <div class="router-prompt">
+              <code>Act as Data Privacy & Cyber Counsel. Below is what my product collects, why, where it is stored, and who it is shared with. Map each data flow to its legal basis, and tell me which collection I would struggle to defend.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">Children under 13 might use what I built</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="23">23 · Children's Privacy & COPPA Counsel</button><button class="router-chip" data-agent="24">24 · Data Privacy & Cyber Counsel</button><button class="router-chip" data-agent="17">17 · Regulatory Defense Expert</button></div>
+            <div class="router-prompt">
+              <code>Act as Children's Privacy & COPPA Counsel. Here is my product, its audience, and my sign-up flow. Tell me whether COPPA applies on these facts, what verifiable parental consent would require here, and where my current design fails.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I'm shipping an AI feature, or training on other people's data</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="26">26 · AI & Emerging Technology Counsel</button><button class="router-chip" data-agent="6">06 · IP & Patent Trial Veteran</button><button class="router-chip" data-agent="24">24 · Data Privacy & Cyber Counsel</button></div>
+            <div class="router-prompt">
+              <code>Act as AI & Emerging Technology Counsel. Here is what my system does, what it was trained on, and what it outputs to users. Classify the risk, identify the provenance problems, and tell me what I would need on record to defend an output.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">My dispute crosses a border</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="25">25 · Cross-Border Litigation Counsel</button><button class="router-chip" data-agent="9">09 · Corporate ADR Arbitrator</button><button class="router-chip" data-agent="8">08 · Appellate & Writ Specialist</button></div>
+            <div class="router-prompt">
+              <code>Act as Cross-Border Litigation Counsel. The parties, the evidence, and the assets are described below. Walk me through jurisdiction, how service would actually be effected, and whether any judgment I win could be enforced where the money is.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I'm dealing with a visa, a green card, or a removal notice</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="27">27 · Immigration & Removal Defense Counsel</button><button class="router-chip" data-agent="4">04 · Criminal Defense Strategist</button><button class="router-chip" data-agent="8">08 · Appellate & Writ Specialist</button></div>
+            <div class="router-prompt">
+              <code>Act as Immigration & Removal Defense Counsel. Here is my status history, my filings, and every notice I have received. Build the deadline calendar first, then identify what forms of relief remain open and what evidence each one demands.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I have to testify, or sit for a deposition</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="10">10 · Deposition Prep Coach</button><button class="router-chip" data-agent="1">01 · The Ruthless Cross-Examiner</button><button class="router-chip" data-agent="15">15 · Trial Jury Consultant</button></div>
+            <div class="router-prompt">
+              <code>Act as the Ruthless Cross-Examiner. Here is my statement. Cross-examine me on it: find the internal contradictions, the dates that do not line up, and the sentences I should never have volunteered.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I want my brief torn apart before a judge does</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="11">11 · Strict Textualist Judge</button><button class="router-chip" data-agent="12">12 · Living Constitution Judge</button><button class="router-chip" data-agent="13">13 · The Evidentiary Magistrate</button></div>
+            <div class="router-prompt">
+              <code>Act as the Strict Textualist Judge. Read the argument below as written, not as intended. Identify every step that depends on a word the text does not contain, and ask the questions you would ask from the bench.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+          <article class="router-card">
+            <div class="router-sit">I'm under investigation, subpoena, or regulatory enforcement</div>
+            <div class="router-k">Open these case files</div>
+            <div class="router-who"><button class="router-chip" data-agent="19">19 · White-Collar Investigator</button><button class="router-chip" data-agent="14">14 · Congressional Oversight Counsel</button><button class="router-chip" data-agent="17">17 · Regulatory Defense Expert</button></div>
+            <div class="router-prompt">
+              <code>Act as the White-Collar Investigator. Here is the document set and the request I received. Tell me what story this paper trail tells to an investigator, what is conspicuously missing, and where my exposure concentrates.</code>
+              <button class="router-copy">Copy starter prompt</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 02 · ADVOCATES ============ -->
     <section class="block" id="prosecution">
       <div class="wrap">
@@ -949,6 +1096,23 @@
         <div class="grid" id="benchGrid"></div>
       </div>
     </section>
+
+    <!-- ============ 04 · SPECIALIST COUNSEL ============ -->
+    <section class="block" id="counsel">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2 class="sec-title">Specialist <span class="accent-gold">Counsel</span></h2>
+          <div class="sec-meta">
+            <span class="mono-tag">Chamber III · Dockets 21–27</span>
+            <span class="mono-tag">Practice-Area Chambers</span>
+          </div>
+        </div>
+        <p class="sec-desc rv">Seven practice chambers for the disputes that do not begin in a courtroom — collective
+          labor, board oversight, children's privacy, data protection, cross-border enforcement, AI accountability and
+          immigration relief.</p>
+        <div class="grid" id="counselGrid"></div>
+      </div>
+    </section>
     <!-- ============ THE FILE ============ -->
     <section class="block" id="record">
       <div class="wrap">
@@ -960,7 +1124,7 @@
           </div>
         </div>
         <p class="sec-desc rv">Each master is one Markdown file, and every file is built to the same skeleton —
-          so whatever you can verify in one, you can verify in all twenty. Open any case file above and the
+          so whatever you can verify in one, you can verify in all twenty-seven. Open any case file above and the
           panel shows that file itself, not a summary of it.</p>
 
         <div class="rec rv">
@@ -989,17 +1153,17 @@
           </div>
 
           <aside class="rec-figs">
-            <div><b>20</b><span class="mono-tag">Agent files</span></div>
-            <div><b>174</b><span class="mono-tag">KB of framework</span></div>
-            <div><b>140</b><span class="mono-tag">Cited anchors</span></div>
-            <div><b>128</b><span class="mono-tag">Distinct authorities</span></div>
+            <div><b>27</b><span class="mono-tag">Agent files</span></div>
+            <div><b>232</b><span class="mono-tag">KB of framework</span></div>
+            <div><b>189</b><span class="mono-tag">Cited anchors</span></div>
+            <div><b>181</b><span class="mono-tag">Distinct authorities</span></div>
           </aside>
         </div>
 
         <aside class="notice rv">
           <h3 class="notice-h">Notice · scope and limitations</h3>
           <ol class="notice-list">
-            <li>The twenty masters are <b>fictional composites</b>. They are not real attorneys, judges or
+            <li>The twenty-seven masters are <b>fictional composites</b>. They are not real attorneys, judges or
               arbitrators, and no biography here describes a living person.</li>
             <li>Nothing here is legal advice, and <b>no attorney–client relationship</b> arises from reading,
               downloading or running any of it.</li>
@@ -1101,7 +1265,15 @@
       { id: 17, name: "Regulatory Defense Expert", role: "Regulatory Counsel", focus: "FTC · EPA · FDA Enforcement", quote: "Challenge agency overreach at the statutory boundary.", slug: "regulatory_defense", anchors: ["Loper Bright Enterprises v. Raimondo (2024)", "West Virginia v. EPA (2022)", "SEC v. Jarkesy (2024)"], chamber: "bench", side: "def" },
       { id: 18, name: "Employment Law Litigator", role: "Employment Counsel", focus: "Title VII · Non-Compete Wars", quote: "Documented performance records decide employment trials.", slug: "employment_litigator", anchors: ["McDonnell Douglas Corp. v. Green (1973)", "Bostock v. Clayton County (2020)", "Faragher v. City of Boca Raton (1998)"], chamber: "bench", side: "pros" },
       { id: 19, name: "White-Collar Investigator", role: "Forensic Lead", focus: "Wire Fraud · FCPA Bribery Paper Trails", quote: "Paper trails leave indelible footprints.", slug: "forensic_investigator", anchors: ["18 U.S.C. § 1343 (wire fraud)", "FCPA anti-bribery provision, 15 U.S.C. § 78dd-1", "FCPA books-and-records provision, 15 U.S.C. § 78m(b)(2)"], chamber: "bench", side: "pros" },
-      { id: 20, name: "Litigation PR Strategist", role: "PR & Gag Order Lead", focus: "Public Opinion · Sub Judice Strategy", quote: "Balance trial gag orders with strategic public narrative.", slug: "litigation_pr_strategist", anchors: ["Sheppard v. Maxwell (1966)", "Gentile v. State Bar of Nevada (1991)", "Nebraska Press Ass'n v. Stuart (1976)"], chamber: "bench", side: "def" }
+      { id: 20, name: "Litigation PR Strategist", role: "PR & Gag Order Lead", focus: "Public Opinion · Sub Judice Strategy", quote: "Balance trial gag orders with strategic public narrative.", slug: "litigation_pr_strategist", anchors: ["Sheppard v. Maxwell (1966)", "Gentile v. State Bar of Nevada (1991)", "Nebraska Press Ass'n v. Stuart (1976)"], chamber: "bench", side: "def" },
+
+      { id: 21, name: "Labor & Union Counsel", role: "Labor Relations Lead", focus: "NLRA § 7 · Bargaining, Strikes & the Board", quote: "A contract is bargained at the table and proved on the shop floor.", slug: "labor_union_counsel", anchors: ["NLRA § 7, 29 U.S.C. § 157", "NLRB v. Gissel Packing Co. (1969)", "Janus v. AFSCME (2018)"], chamber: "counsel", side: "pros" },
+      { id: 22, name: "Corporate Governance Counsel", role: "Fiduciary Duty Counsel", focus: "DGCL · Caremark Oversight · Compliance", quote: "Governance is not paperwork; it is the record of who decided what, and when.", slug: "corporate_governance_counsel", anchors: ["Del. Gen. Corp. Law § 141(a)", "In re Caremark Int'l (Del. Ch. 1996)", "Marchand v. Barnhill (Del. 2019)"], chamber: "counsel", side: "def" },
+      { id: 23, name: "Children's Privacy & COPPA Counsel", role: "Youth Compliance Lead", focus: "COPPA · Verifiable Parental Consent", quote: "Verifiable parental consent is a design constraint, not a checkbox.", slug: "childrens_privacy_counsel", anchors: ["COPPA, 15 U.S.C. §§ 6501–6506", "16 C.F.R. Part 312", "NetChoice v. Bonta (9th Cir. 2024)"], chamber: "counsel", side: "def" },
+      { id: 24, name: "Data Privacy & Cyber Counsel", role: "Privacy & Cyber Counsel", focus: "GDPR · CCPA · BIPA Exposure", quote: "Collect what you can defend; the rest is future liability.", slug: "data_privacy_counsel", anchors: ["GDPR Arts. 44–49", "Schrems II (C-311/18)", "BIPA, 740 ILCS 14/15"], chamber: "counsel", side: "def" },
+      { id: 25, name: "Cross-Border Litigation Counsel", role: "International Disputes Lead", focus: "Jurisdiction · Service · Enforcement", quote: "A judgment you cannot enforce abroad is a very expensive piece of paper.", slug: "cross_border_litigator", anchors: ["Daimler AG v. Bauman (2014)", "Hague Service Convention", "New York Convention, 9 U.S.C. §§ 201–208"], chamber: "counsel", side: "pros" },
+      { id: 26, name: "AI & Emerging Technology Counsel", role: "AI Governance Counsel", focus: "EU AI Act · Provenance · Model Accountability", quote: "Every model output is a claim someone must be able to defend.", slug: "ai_governance_counsel", anchors: ["EU AI Act, Reg. (EU) 2024/1689", "Thaler v. Vidal (Fed. Cir. 2022)", "17 U.S.C. § 107"], chamber: "counsel", side: "bench" },
+      { id: 27, name: "Immigration & Removal Defense Counsel", role: "Removal Defense Counsel", focus: "INA § 240 · Relief, Waivers & Deadlines", quote: "In immigration practice, the deadline is the merits.", slug: "immigration_counsel", anchors: ["INA § 240, 8 U.S.C. § 1229a", "Padilla v. Kentucky (2010)", "Niz-Chavez v. Garland (2021)"], chamber: "counsel", side: "def" }
     ];
 
     /* ================= TICKER ================= */
@@ -1116,7 +1288,15 @@
         '<i>Brady v. Maryland</i>, 373 U.S. 83',
         '<i>Twombly</i> · <i>Iqbal</i>',
         '15 U.S.C. § 78j(b)',
-        'Title VII'
+        'Title VII',
+        'NLRA § 7 <i>· concerted activity</i>',
+        'DGCL § 141(a)',
+        '<i>Caremark</i> oversight',
+        'COPPA <i>·</i> 16 C.F.R. Part 312',
+        'GDPR Arts. 44–49',
+        'EU AI Act 2024/1689',
+        'INA § 240',
+        'New York Convention'
       ];
       const html = items.map(t => `<span>${t}</span>`).join('');
       document.getElementById('tickerTrack').innerHTML = html;
@@ -1124,8 +1304,11 @@
 
     /* ================= GRIDS ================= */
     function renderGrids() {
-      const advGrid = document.getElementById('advocatesGrid');
-      const benchGrid = document.getElementById('benchGrid');
+      const GRIDS = {
+        advocate: document.getElementById('advocatesGrid'),
+        bench: document.getElementById('benchGrid'),
+        counsel: document.getElementById('counselGrid')
+      };
       AGENTS.forEach((a, i) => {
         const el = document.createElement('article');
         el.className = `card rv is-${a.side}`;
@@ -1145,10 +1328,30 @@
           <div class="card-cta"><span>Open Case File</span><span class="arr">→</span></div>
         `;
         el.addEventListener('click', () => openAgentModal(a.id));
-        (a.chamber === 'advocate' ? advGrid : benchGrid).appendChild(el);
+        (GRIDS[a.chamber] || GRIDS.advocate).appendChild(el);
       });
       observeReveals();
     }
+
+    /* ================= SCENARIO ROUTER ================= */
+    (function () {
+      const grid = document.querySelector('.router-grid');
+      if (!grid) return;
+      grid.addEventListener('click', e => {
+        const chip = e.target.closest('.router-chip');
+        if (chip) { openAgentModal(Number(chip.dataset.agent)); return; }
+        const btn = e.target.closest('.router-copy');
+        if (!btn) return;
+        const code = btn.parentElement.querySelector('code');
+        navigator.clipboard.writeText(code.textContent.trim()).then(() => {
+          btn.textContent = 'Copied';
+          setTimeout(() => btn.textContent = 'Copy starter prompt', 2000);
+        }).catch(() => {
+          btn.textContent = 'Select and copy manually';
+          setTimeout(() => btn.textContent = 'Copy starter prompt', 2400);
+        });
+      });
+    })();
 
     /* ================= MODAL ================= */
     const modal = document.getElementById('legalModal');
@@ -1340,7 +1543,7 @@
       gemini: {
         title: '<i class="ti ti-bolt" class="deploy-title__ic"></i> Using with Google Gemini & NotebookLM',
         steps: [
-          "Copy the System Prompt from any of the 20 Legal Master Agents below.",
+          "Copy the System Prompt from any of the 27 Legal Master Agents below.",
           "Open Gemini (gemini.google.com) or NotebookLM (notebooklm.google.com).",
           "Paste the prompt into the System Instructions or initial chat prompt.",
           "Upload your case files or documents for instant multi-page legal analysis."
